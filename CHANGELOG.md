@@ -13,6 +13,44 @@ a passmcp release, whatever changed in this tree, and a release here with
 nothing in it is the version rule working. Because passmcp imports this
 module, this repository tags first.
 
+## [0.0.11]
+
+In lockstep with passmcp 0.0.11, which brings MCP `2026-07-28`
+conformance and ClusterFuzzLite fuzzing to the family. The verifier
+packages (`attestation`, `a2a`, `graph`, `spec`) are unchanged from
+0.0.10: a statement 0.0.10 accepts, 0.0.11 accepts, and the reverse.
+This repository tags first, so passmcp 0.0.11 can require it.
+
+### Added
+
+- **ClusterFuzzLite fuzzes every pull request.** The three `FuzzParse`
+  targets (`attestation`, `a2a`, `graph`) are built with libFuzzer and
+  AddressSanitizer (`.clusterfuzzlite/`) and fuzzed for five minutes per
+  pull request (`cflite_pr.yml`); before, `go test` only replayed their
+  seeds. The actions are pinned by commit and the OSS-Fuzz builder image
+  by digest, and `DEVELOPMENT.md` records them.
+
+### Changed
+
+- **The agentgateway processor requires passmcp-reporting 0.0.10**, from
+  0.0.9 ([#39](https://github.com/sebastienrousseau/passmcp-reporting/pull/39)).
+  A release cannot require itself (ADR 0002), so 0.0.10 is the newest it
+  can name.
+- **The processor image builds on Go 1.27.4**: its build stage moves from
+  `golang:1.27.3-bookworm` to `golang:1.27.4-bookworm`, pinned by its
+  index digest ([#38](https://github.com/sebastienrousseau/passmcp-reporting/pull/38)).
+- **GitHub Actions updated**: `actions/setup-go` 7.1.0,
+  `github/codeql-action` 4.39.5 and `DavidAnson/markdownlint-cli2-action`
+  25.1.0, pinned by commit ([#41](https://github.com/sebastienrousseau/passmcp-reporting/pull/41)).
+
+### Security
+
+- **The processor floors `golang.org/x/net` at v0.62.0.** It resolved
+  v0.60.0, affected by GO-2026-6860 and GO-2026-6866 (both in
+  `x/net/html`), which OpenSSF Scorecard reported. govulncheck found
+  neither on a reachable path; `x/sys` moves to v0.49.0 and `x/text` to
+  v0.43.0 with it. The verifier module still has no dependency.
+
 ## [0.0.10] - 2026-11-13
 
 In lockstep with passmcp 0.0.10, which brings the six Apache-2.0 language SDKs
