@@ -41,6 +41,13 @@ cd tools && GOWORK=off go get -tool golang.org/x/vuln/cmd/govulncheck@latest && 
 `golangci-lint` is pinned by version in `ci.yml` and in
 `.devcontainer/post-create.sh`; change both together.
 
+ClusterFuzzLite's `build_fuzzers` and `run_fuzzers` actions (pinned to
+the commit `v1` names) and the OSS-Fuzz `base-builder-go` image (pinned by
+digest) build and run the three `FuzzParse` targets in
+`.clusterfuzzlite/`. They run in CI only and are never linked; the
+maintainer approved them on 2026-12-02 as the portfolio's fuzzing
+standard.
+
 The README's toolchain badge states the same floor, and
 `scripts/readme-check.sh` fails when the two disagree. A
 [devcontainer](.devcontainer/devcontainer.json) boots to a working
@@ -57,6 +64,7 @@ The README's toolchain badge states the same floor, and
 | Vulnerability Scan | `make vulncheck`: the root module, and the processor with `GOWORK=off` |
 | API Compatibility | `make api-check`, against the last root release before HEAD |
 | Script Tests | `make test-scripts` (needs `bats`) |
+| ClusterFuzzLite (pull requests: libFuzzer and AddressSanitizer) | not reproducible without the OSS-Fuzz image; `go test ./...` replays the seeds, and `go test -fuzz=FuzzParse ./attestation` (or `./a2a`, `./graph`) fuzzes one target natively |
 | Repository Checks | `make apidoc spec-verify example-check release-versions family lockstep` |
 | Licence Headers | `make spdx-check` |
 | Markdown & Spelling | `make readme-check`, `markdownlint-cli2 '**/*.md'` and `codespell` |
