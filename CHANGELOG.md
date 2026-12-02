@@ -51,6 +51,13 @@ This repository tags first, so passmcp 0.0.11 can require it.
   neither on a reachable path; `x/sys` moves to v0.49.0 and `x/text` to
   v0.43.0 with it. The verifier module still has no dependency.
 
+- **Go 1.26.11 is the minimum toolchain**, from 1.26.9. The `go`
+  directive moves so no build resolves a standard library affected by
+  GO-2026-6809 (`crypto/x509`, fixed in 1.26.10) or GO-2026-6859
+  (`net/http`, fixed in 1.26.11). govulncheck found neither reachable
+  from this module under 1.26.9; the floor keeps every build off the
+  affected standard library.
+
 ## [0.0.10] - 2026-11-13
 
 In lockstep with passmcp 0.0.10, which brings the six Apache-2.0 language SDKs
