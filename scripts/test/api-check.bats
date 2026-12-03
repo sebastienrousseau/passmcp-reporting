@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # scripts/api-check.sh: which release it compares against, and which of
