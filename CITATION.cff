@@ -10,7 +10,7 @@ authors:
     given-names: Sebastien
     email: sebastian.rousseau@gmail.com
 version: 0.0.11
-date-released: 2026-11-13
+date-released: 2026-12-03
 repository-code: "https://github.com/sebastienrousseau/passmcp-reporting"
 abstract: >-
   The in-toto statement passmcp writes about one Model Context Protocol

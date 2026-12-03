@@ -13,7 +13,7 @@ a passmcp release, whatever changed in this tree, and a release here with
 nothing in it is the version rule working. Because passmcp imports this
 module, this repository tags first.
 
-## [0.0.11]
+## [0.0.11] - 2026-12-03
 
 In lockstep with passmcp 0.0.11, which brings MCP `2026-07-28`
 conformance and ClusterFuzzLite fuzzing to the family. The verifier
