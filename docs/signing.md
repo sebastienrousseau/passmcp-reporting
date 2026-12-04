@@ -38,7 +38,7 @@ git clone https://github.com/sebastienrousseau/passmcp-reporting
 cd passmcp-reporting
 
 curl -fsSL https://api.github.com/users/sebastienrousseau/ssh_signing_keys \
-  | jq -r '.[] | "sebastian.rousseau@gmail.com namespaces=\"git\" \(.key)"' \
+  | jq -r '.[] | "sebastienrousseau@users.noreply.github.com namespaces=\"git\" \(.key)"' \
   > ../allowed_signers
 
 git -c gpg.ssh.allowedSignersFile=../allowed_signers verify-tag v0.0.4
@@ -48,7 +48,7 @@ git -c gpg.ssh.allowedSignersFile=../allowed_signers verify-tag integrations/age
 Each `verify-tag` prints, and exits 0:
 
 ```text
-Good "git" signature for sebastian.rousseau@gmail.com with ED25519 key SHA256:f6FG+guRNtT3R36oQFS4oWCx1d10nm+BoaIL3Tkh1r4
+Good "git" signature for sebastienrousseau@users.noreply.github.com with ED25519 key SHA256:f6FG+guRNtT3R36oQFS4oWCx1d10nm+BoaIL3Tkh1r4
 ```
 
 Check the fingerprint as well as the word "Good". The API lists every
@@ -65,7 +65,7 @@ curl -fsSL https://api.github.com/users/sebastienrousseau/ssh_signing_keys \
   | jq -r '.[].key' | while read -r key; do
       fp=$(ssh-keygen -lf - <<<"${key}" | cut -d' ' -f2)
       if [ "${fp}" = "SHA256:f6FG+guRNtT3R36oQFS4oWCx1d10nm+BoaIL3Tkh1r4" ]; then
-        echo "sebastian.rousseau@gmail.com namespaces=\"git\" ${key}"
+        echo "sebastienrousseau@users.noreply.github.com namespaces=\"git\" ${key}"
       fi
     done > ../allowed_signers
 ```
