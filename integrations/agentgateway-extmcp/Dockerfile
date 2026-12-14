@@ -20,7 +20,7 @@
 #
 # Both bases are pinned by digest: a tag can be moved under a build, and a
 # digest cannot.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
 WORKDIR /src
 ENV CGO_ENABLED=0 GOWORK=off GOFLAGS=-trimpath
 COPY go.mod go.sum ./
